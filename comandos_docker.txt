@@ -1,0 +1,44 @@
+===========================================================================================
+PARTE 1
+## Comandos Básicos
+1 - docker run --help = lista de opções.
+2 - docker images = exibe imagens.
+3 - docker tag nome-da-imagem nome-do-usuario/nome-da-imagem = renomeia a imagem.
+4 - docker pull nome-da-imagem = baixar uma imagem. Opções: -a = todas as tags.
+5 - docker push nome-do-usuario/imagem = publicar imagem no repositório.
+6 - docker rmi -f imagem:tag = força remoção da imagem.
+7 - docker rmi -f ID-da-imagem = força remoção da imagem.
+8 - docker run -p 8080:80 nginx = rodar nginx mapeado porta local:porta container.
+9 - docker ps = listar containers.
+10 - docker build -t minha-imagem . = cria a imagem contida em dockerfile no diretório atual. -t é 'tag'.
+11 - docker build -f nome-do-arquivo-dockerfile -t minha-imagem . = cria a imagem contida em nome-do-arquivo-dockerfile no 
+diretório atual. -t é 'tag', -f é arquivo.
+
+===========================================================================================
+PARTE 2
+1 - docker search java = busca por imagem java no dockerhub. Opções: limite => --limit 5, filtro => -f is-official=true.
+2 - docker run --name java_container_name springcloud/openjdk = gera container com o nome registrado.Opções: --rm => remove após parada.
+3 - docker create imagem = apenas cria container, não roda.
+4 - docker start container_name = inicia um container parado.
+5 - docker stop container_name = para um container iniciado.
+6 - docker rename container_name novo_container_name = renomeia um container.
+7 - docker rm container_name ou ID = remove um container.Opções: -f => força.
+8 - docker ps -qa = exibe todos os IDS dos containers.
+9 - docker rm $(docker ps -qa) -f = remove forçadamente todos os containers exibidos por ID.
+10 - docker stop $(docker ps -qa) = para todos os containers exibidos por ID.
+11 - docker run --name proxy-nginx -d nginx = rodar container em modo 'detached', sem travar o terminal.
+12 - docker logs -f novo_container_name = relatório do container.
+13 - docker run -d meu_container = rodar container em modo 'detached'.
+14 - docker exec -d meu_container = executar container em modo 'detached'.
+15 - docker exec java-app jmap -dump:live,format=b,file=headdump-app-java.hprof 1 = criar arquivo.
+16 - docker cp java-app:/home/hello/headdump-app-java.hprof . = copiar arquivo no diretório atual.
+17 - docker exec -it container_name = executa container em novo terminal interativo. OPÇÕES: -i => interativo, -t => terminal.
+18 - docker run --name mysql_db2 -e MYSQL_ROOT_PASSWORD=1234 -e MYSQL_USER=dev -p 3301:3306 -d mysql = roda container com variáveis de 
+ambiente. Opções: -e => variável de ambiente, -p => porta porta_máquina:porta_container, -d => 'detached'.
+19 - docker logs container_name -f = imprime relatórios do container. Opções: -f => exibe relatório atualizado., -n => número de linhas.,
+--since 1m => últimos 1 minuto.
+20 - docker stats = mostra estatísticas. Opções: -a => todos, --format => formata, --no-stream => executa uma vez.
+21 - docker stats --format "{{.Container}}: {{.CPUPerc}}" = formata saída no terminal.
+22 - docker stats --format "table {{.Container}}\t{{.Name}}\t{{.CPUPerc}}\T{{.MemUsage}}" = formata saída como tabela no terminal.
+23 - docker stats --format "{{json .}}" = formata saída como json no terminal.
+24 - docker top java-app = mostra processos rodando no container.
